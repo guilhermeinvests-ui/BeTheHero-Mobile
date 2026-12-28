@@ -5,13 +5,14 @@ import styles from './styles';
 import logoImg from '../../assets/logo.png';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import * as MailComposer from 'expo-mail-composer';
+import formatCurrency from '../../utils/formatCurrency';
 
 export default function Detail(){
 
     const navigation = useNavigation();
     const route = useRoute();
     const incident = route.params.incident;
-    const message = `Olá ${incident.name}, estou entrando em contato pois gostaria de ajudar no caso "${incident.title}" com o valor de ${Intl.NumberFormat('pt-BR',{style: 'currency', currency: 'BRL'}).format(incident.value)}.`;
+    const message = `Olá ${incident.name}, estou entrando em contato pois gostaria de ajudar no caso "${incident.title}" com o valor de ${formatCurrency(incident.value)}.`;
 
     function navigateBack(){
         navigation.goBack();
@@ -50,7 +51,7 @@ export default function Detail(){
                 <Text style={styles.incidentValue}>{incident.title}</Text>
 
                 <Text style={styles.incidentProperty}>Valor:</Text>
-                <Text style={styles.incidentValue}>{Intl.NumberFormat('pt-BR',{style: 'currency', currency: 'BRL'}).format(incident.value)}</Text>
+                <Text style={styles.incidentValue}>{formatCurrency(incident.value)}</Text>
             </View>
 
             <View style={styles.contactBox}>

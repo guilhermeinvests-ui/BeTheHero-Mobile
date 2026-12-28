@@ -5,6 +5,7 @@ import styles from './styles';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import api from '../../services/api';
+import formatCurrency from '../../utils/formatCurrency';
 
 export default function Incidents(){
 
@@ -71,7 +72,7 @@ export default function Incidents(){
                         <Text style={styles.incidentValue}>{incident.title}</Text>
 
                         <Text style={styles.incidentProperty}>Valor:</Text>
-                        <Text style={styles.incidentValue}>{Intl.NumberFormat('pt-BR',{style: 'currency', currency: 'BRL'}).format(incident.value)}</Text>
+                        <Text style={styles.incidentValue}>{formatCurrency(incident.value)}</Text>
 
                         <TouchableOpacity style={styles.detailsButton} onPress={() => {navigateToDetail(incident)}}>
                             <Text style={styles.detailsButtonText}>Ver mais detalhes</Text>

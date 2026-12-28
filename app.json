@@ -1,30 +1,37 @@
 {
   "expo": {
-    "name": "Be The Hero",
-    "slug": "bethehero",
-    "privacy": "public",
-    "sdkVersion": "36.0.0",
-    "platforms": [
-      "ios",
-      "android",
-      "web"
-    ],
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#e02041"
-    },
-    "updates": {
-      "fallbackToCacheTimeout": 0
+    "android": {
+      "package": "com.guilhermeinvests.bethehero"
     },
     "assetBundlePatterns": [
       "**/*"
     ],
+    "icon": "./assets/icon.png",
     "ios": {
+      "bundleIdentifier": "com.guilhermeinvests.bethehero",
       "supportsTablet": true
-    }
+    },
+    "name": "Be The Hero",
+    "orientation": "portrait",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#e02041",
+          "image": "./assets/splash.png",
+          "imageWidth": 200,
+          "resizeMode": "contain"
+        }
+      ],
+      "expo-mail-composer",
+      "expo-font"
+    ],
+    "scheme": "bethehero",
+    "slug": "bethehero",
+    "version": "1.0.0"
   }
 }
